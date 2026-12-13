@@ -15,6 +15,17 @@ type Workload = {
   repeatedPrefix: number;
   canWait: number;
 };
+type ParsedWorkload = Omit<
+  Workload,
+  "requests" | "inputTokens" | "outputTokens" | "quality" | "repeatedPrefix" | "canWait"
+> & {
+  requests: number | null;
+  inputTokens: number | null;
+  outputTokens: number | null;
+  quality: string | null;
+  repeatedPrefix: number | null;
+  canWait: number | null;
+};
 
 const initialWorkloads: Workload[] = [
   {
@@ -48,6 +59,10 @@ const initialWorkloads: Workload[] = [
 export default function Home() {
   const [workloads, setWorkloads] = useState<Workload[]>(initialWorkloads);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [description, setDescription] = useState("");
+const [isAnalyzing, setIsAnalyzing] = useState(false);
+const [aiError, setAiError] = useState("");
+const [parsedWorkloads, setParsedWorkloads] = useState<ParsedWorkload[]>([]);
 
   useEffect(() => {
     const savedWorkloads = localStorage.getItem("tokenwise-workloads");
@@ -130,6 +145,85 @@ function saveWorkload() {
   setEditingId(null);
   setShowForm(false);
 }
+async function analyzeWorkloads() {
+  setIsAnalyzing(true);
+  setAiError("");
+  setParsedWorkloads([]);
+
+  try {
+    const response = await fetch("/api/parse-workload", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ description }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to analyze workloads.");
+    }
+
+    setParsedWorkloads(data.workloads);
+  } catch (error) {
+    setAiError(
+      error instanceof Error
+        ? error.message
+        : "Something went wrong. Please try manual entry."
+    );
+  } finally {
+    setIsAnalyzing(false);
+  }
+}
+function approveParsedWorkload(workload: ParsedWorkload) {
+  if (
+    !workload.name.trim() ||
+    !workload.model.trim() ||
+    workload.requests === null ||
+    workload.inputTokens === null ||
+    workload.outputTokens === null ||
+    !Number.isFinite(workload.requests) ||
+    !Number.isFinite(workload.inputTokens) ||
+    !Number.isFinite(workload.outputTokens) ||
+    workload.requests < 0 ||
+    workload.inputTokens < 0 ||
+    workload.outputTokens < 0
+  ) {
+    alert("Please complete all required fields with valid values.");
+    return;
+  }
+
+  setWorkloads((previous) => [
+    ...previous,
+    {
+      ...workload,
+      id: crypto.randomUUID(),
+      requests: workload.requests!,
+      inputTokens: workload.inputTokens!,
+      outputTokens: workload.outputTokens!,
+      quality: workload.quality ?? "Good enough is fine",
+      repeatedPrefix: workload.repeatedPrefix ?? 0,
+      canWait: workload.canWait ?? 0,
+    },
+  ]);
+
+  setParsedWorkloads((previous) =>
+    previous.filter((item) => item !== workload)
+  );
+}
+function updateParsedWorkload(
+  index: number,
+  field: keyof ParsedWorkload,
+  value: string | number | null
+) {
+  setParsedWorkloads((previous) =>
+    previous.map((workload, i) =>
+      i === index ? { ...workload, [field]: value } : workload
+    )
+  );
+}
+
 function deleteWorkload(id: string) {
   setWorkloads((previous) =>
     previous.filter((workload) => workload.id !== id)
@@ -462,13 +556,126 @@ const currentMonthlySpend = workloadCosts.reduce<number>(
           </p>
 
           <textarea
-            placeholder="Example: We use GPT-4o for 50,000 customer support requests every month..."
-            className="min-h-28 w-full rounded-lg border border-slate-700 bg-slate-950 p-4 text-white outline-none focus:border-cyan-400"
-          />
+  value={description}
+  onChange={(e) => setDescription(e.target.value)}
+  maxLength={2000}
+  placeholder="Example: We use GPT-4o for 50,000 customer support requests every month..."
+  className="min-h-28 w-full rounded-lg border border-slate-700 bg-slate-950 p-4 text-white outline-none focus:border-cyan-400"
+/>
 
-          <button className="mt-4 rounded-lg bg-cyan-500 px-6 py-3 font-semibold text-slate-950 hover:bg-cyan-400">
-            Analyze Workloads
-          </button>
+          <button
+  onClick={analyzeWorkloads}
+  disabled={!description.trim() || isAnalyzing}
+  className="mt-4 rounded-lg bg-cyan-500 px-6 py-3 font-semibold text-slate-950 hover:bg-cyan-400 disabled:opacity-50"
+>
+  {isAnalyzing ? "Analyzing..." : "Analyze Workloads"}
+</button>
+{aiError && (
+  <p className="mt-4 text-sm text-red-400">
+    {aiError}
+  </p>
+)}
+
+{parsedWorkloads.length > 0 && (
+  <div className="mt-6 rounded-xl border border-slate-700 bg-slate-950 p-5">
+    <h4 className="mb-4 text-lg font-semibold text-cyan-400">
+      Review AI-extracted workloads
+    </h4>
+
+    {parsedWorkloads.map((workload, index) => (
+      <div key={index} className="mb-4 rounded-lg border border-slate-800 p-4">
+        <input
+  value={workload.name}
+  onChange={(e) =>
+    updateParsedWorkload(index, "name", e.target.value)
+  }
+  className="w-full rounded-lg border border-slate-700 bg-slate-900 p-2 font-semibold text-white"
+/>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+  <select
+    value={workload.provider}
+    onChange={(e) =>
+      updateParsedWorkload(index, "provider", e.target.value)
+    }
+    className="rounded-lg border border-slate-700 bg-slate-900 p-2"
+  >
+    <option>OpenAI</option>
+    <option>Google</option>
+    <option>Anthropic</option>
+  </select>
+
+  <input
+    value={workload.model}
+    onChange={(e) =>
+      updateParsedWorkload(index, "model", e.target.value)
+    }
+    className="rounded-lg border border-slate-700 bg-slate-900 p-2"
+    placeholder="Model name"
+  />
+</div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+  <label className="text-sm text-slate-400">
+    Requests/month
+    <input
+      type="number"
+      min="0"
+      value={workload.requests ?? ""}
+      onChange={(e) =>
+        updateParsedWorkload(
+          index,
+          "requests",
+         e.target.value === "" ? null : Number(e.target.value)
+        )
+      }
+      className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 p-2 text-white"
+    />
+  </label>
+
+  <label className="text-sm text-slate-400">
+    Input tokens
+    <input
+      type="number"
+      min="0"
+      value={workload.inputTokens ?? ""}
+      onChange={(e) =>
+        updateParsedWorkload(
+          index,
+          "inputTokens",
+          e.target.value === "" ? null : Number(e.target.value)
+        )
+      }
+      className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 p-2 text-white"
+    />
+  </label>
+
+  <label className="text-sm text-slate-400">
+    Output tokens
+    <input
+      type="number"
+      min="0"
+      value={workload.outputTokens ?? ""}
+      onChange={(e) =>
+        updateParsedWorkload(
+          index,
+          "outputTokens",
+          e.target.value === "" ? null : Number(e.target.value)
+        )
+      }
+      className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 p-2 text-white"
+    />
+  </label>
+</div>
+<button
+  onClick={() => approveParsedWorkload(workload)}
+  className="mt-4 rounded-lg bg-cyan-500 px-4 py-2 font-semibold text-slate-950 hover:bg-cyan-400"
+>
+  Approve and Add Workload
+</button>
+      </div>
+    ))} 
+    
+  </div>
+)}
         </div>
       </section>
 
