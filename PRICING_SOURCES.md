@@ -1,15 +1,16 @@
 
 # Pricing Sources
 
-Last verified: December 12, 2026
+Last verified: December 14, 2026
 
 All prices below are standard paid API prices in USD per 1 million tokens.
 
-| Provider | Model | Input price | Output price |
-|---|---|---:|---:|
-| OpenAI | GPT-4o | $4.25 | $17.00 |
-| Google | Gemini 2.5 Flash-Lite | $0.10 | $0.40 |
-| Anthropic | Claude Sonnet 4 | $1.50 | $7.50 |
+| Provider | Model | Input price | Output price | Status |
+|---|---|---:|---:|---|
+| OpenAI | GPT-4o | $4.25 | $17.00 | Deprecated |
+| Google | Gemini 2.5 Flash-Lite | $0.10 | $0.40 | Listed |
+| Anthropic | Claude Sonnet 4.6 | $3.00 | $15.00 | Active |
+| Anthropic | Claude Sonnet 5 | $2.00 | $10.00 | Active |
 
 ## Official Sources
 
@@ -28,9 +29,18 @@ All prices below are standard paid API prices in USD per 1 million tokens.
 
 ### Anthropic
 - Pricing: https://platform.claude.com/docs/en/about-claude/pricing
-- Model: Claude Sonnet 4
-- Input: $1.50 / 1M tokens
-- Output: $7.50 / 1M tokens
+- Model: Claude Sonnet 4.6
+- Input: $3.00 / 1M tokens
+- Output: $15.00 / 1M tokens
+- Status: Active
+
+- Model: Claude Sonnet 5
+- Input: $2.00 / 1M tokens
+- Output: $10.00 / 1M tokens
+- Status: Active
+
+- Model deprecation information:
+  https://docs.anthropic.com/en/docs/about-claude/model-deprecations
 
 ## Calculation Assumptions
 

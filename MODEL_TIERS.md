@@ -50,6 +50,21 @@ Recommendation rule:
 - Consider budget models for workloads marked "Cheapest that works".
 - Do not recommend a cheaper model without evidence that it can handle the task.
 
+## Model Classification
+
+Model classifications are provisional and should be reviewed against official documentation and published benchmarks.
+
+| Provider | Model | Tier | Status |
+|---|---|---|---|
+| OpenAI | GPT-4o | Frontier | Deprecated |
+| Google | Gemini 2.5 Flash-Lite | Budget | Available |
+| Anthropic | Claude Sonnet 4.6 | Frontier | Active |
+| Anthropic | Claude Sonnet 5 | Frontier | Active |
+
+Deprecated or retired models must not be suggested as new alternatives. Existing workloads using them may still be included in cost estimates where pricing information is available.
+
+Model classifications are initial assumptions, not proof of equivalent performance. Recommendations should be validated against the workload's actual requirements.
+
 ## Quality Requirements
 
 | User requirement | Optimization policy |
