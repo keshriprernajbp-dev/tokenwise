@@ -1,36 +1,154 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TokenWise — LLM Cost Optimizer
+
+**AI Cost Intelligence | Stop overpaying for AI. Start optimizing.**
+
+TokenWise is an AI cost optimization dashboard that helps developers and teams analyze their Large Language Model (LLM) workloads, compare alternative AI models, and estimate potential cost savings.
+
+## Live Demo
+
+- **Live Application:** https://tokenwise-kohl-xi.vercel.app/
+- **GitHub Repository:** https://github.com/keshriprernajbp-dev/tokenwise
+
+## Features
+
+### 1. Workload Management
+- Add, edit, and delete AI workloads.
+- Track AI provider, model, monthly requests, and token usage.
+- Store workload data in Supabase.
+- Persist data across page refreshes.
+
+### 2. AI-Powered Workload Analysis
+- Describe workloads using natural language.
+- Extract workload details using Google's Gemini API.
+- Review and edit extracted information before saving.
+- Validate workload information before approval.
+
+### 3. LLM Cost Calculation
+- Calculate estimated monthly AI API costs.
+- Compare current model costs with alternative models.
+- Estimate monthly and annual savings.
+- Use token-based pricing calculations.
+
+### 4. Optimization Recommendations
+- Discover potentially cheaper model alternatives.
+- Compare estimated costs and savings.
+- Consider workload quality requirements when evaluating alternatives.
+- Support up to three alternatives per workload where available.
+
+**Note:** Cost and savings figures are estimates based on configured pricing data and usage assumptions. Model suitability should be validated through workload-specific testing.
+
+### 5. Database and Authentication
+- Supabase PostgreSQL database integration.
+- Anonymous authentication.
+- User-specific workload ownership.
+- Row Level Security (RLS).
+- Database policies for SELECT, INSERT, UPDATE, and DELETE operations.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Application framework |
+| React | User interface |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling |
+| Supabase | Database and authentication |
+| Google Gemini API | AI-powered workload parsing |
+| Zod | Data validation |
+| Vercel | Deployment |
+| Git & GitHub | Version control |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20.9 or later
+- npm
+- Supabase account
+- Google Gemini API key
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/keshriprernajbp-dev/tokenwise.git
+cd tokenwise
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_publishable_key
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Replace the placeholders with your own credentials.
+
+**Security:** Never commit `.env.local` or expose private API keys in client-side code. Keep Supabase secret keys server-side only.
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+## Database Setup
 
-To learn more about Next.js, take a look at the following resources:
+TokenWise uses Supabase PostgreSQL to store workload information.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The `workloads` table stores:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Workload name
+- AI provider and model
+- Monthly request count
+- Input and output tokens
+- Task type and quality requirements
+- User ownership
+- Creation timestamp
 
-## Deploy on Vercel
+Row Level Security ensures authenticated users can access only their own workload records.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Example Cost Analysis
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The following figures illustrate the sample workloads configured in the application.
+
+| Metric | Estimated amount |
+|---|---:|
+| Current monthly spend | $977.50 |
+| Potential monthly spend | $530.00 |
+| Potential monthly savings | $447.50 |
+| Potential annual savings | $5,370.00 |
+
+Actual costs depend on usage, model pricing, and workload requirements.
+
+## Project Objective
+
+The goal of TokenWise is to make AI infrastructure spending more transparent by helping users understand their LLM usage, evaluate alternative models, and make informed cost optimization decisions.
+
+## Deployment
+
+The application is deployed using Vercel and connected to the GitHub repository.
+
+**Live URL:** https://tokenwise-kohl-xi.vercel.app/
+
+---
+
+**Built as part of the Credex Web Development Intern take-home assignment.**
+
+*TokenWise © 2026 — Smarter AI Spending.*
