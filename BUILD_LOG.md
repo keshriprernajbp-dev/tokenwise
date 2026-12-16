@@ -1,131 +1,121 @@
-# Build Log — TokenWise
+# TokenWise — Build Log
 
-## Day 1 — December 11, 2026
+## Day 1 — 2026-12-11
 
-### What I built
+**Hours worked:** 4
+
+**Shipped today:**
 - Set up the project using Next.js, TypeScript, ESLint, and Tailwind CSS.
-- Created the initial TokenWise dashboard interface.
-- Added summary cards for current spend, optimized spend, and potential savings.
-- Added a workload table and an initial workload input section.
+- Created the initial TokenWise dashboard with spending summary cards and a workload table.
+- Created the GitHub repository and connected it to Vercel.
+- Successfully deployed the initial application.
 
-### Deployment and version control
-- Created a public GitHub repository.
-- Committed the initial dashboard implementation.
-- Connected the repository to Vercel.
-- Successfully deployed the application to production.
-- Verified that the deployed website loads correctly.
+**Learned:**
+- Next.js project structure, deployment workflow, and GitHub integration.
 
-### Challenges
-- Configured GitHub repository access in Vercel before importing the project.
-- Completed the initial production deployment.
+**Stuck on:**
+- Configuring repository access and completing the initial production deployment.
 
-### Next steps
-- Implement functional workload input and editing.
-- Add workload persistence.
-- Begin developing the deterministic LLM cost calculation engine.
+**Tomorrow:**
+- Implement functional workload management and persistent storage.
 
-### Current limitations
-- Dashboard workload data and cost figures are placeholders.
-- Workload actions and cost calculations are not functional yet.
+## Day 2 — 2026-12-12
 
-## Day 2 — December 12, 2026
+**Hours worked:** 5
 
-### What I built
-- Implemented functional workload creation, editing, and deletion.
-- Added workload fields for provider, model, requests, input tokens, and output tokens.
-- Added task type and quality requirements.
-- Implemented local storage persistence so workloads remain available after refreshing.
-- Started the deterministic cost engine and documented model pricing.
+**Shipped today:**
+- Implemented workload creation, editing, and deletion.
+- Added provider, model, request volume, token usage, task type, and quality fields.
+- Added local storage persistence.
+- Started the deterministic cost engine and pricing documentation.
 
-### Challenges
-- Fixed TypeScript errors and handled missing or invalid workload values.
-- Organized the cost calculation logic into a separate module.
+**Learned:**
+- React state management, browser storage, and separating calculation logic from UI components.
 
-### Next steps
-- Add AI-powered workload extraction.
-- Validate extracted workload information before saving.
+**Stuck on:**
+- Resolving TypeScript errors and handling invalid or missing workload values.
 
-## Day 3 — December 13, 2026
+**Tomorrow:**
+- Integrate AI-powered workload extraction and validation.
 
-### What I built
+## Day 3 — 2026-12-13
+
+**Hours worked:** 5
+
+**Shipped today:**
 - Integrated Google's Gemini API for natural-language workload extraction.
-- Added a backend API route for parsing workload descriptions.
-- Implemented Zod schema validation for extracted data.
-- Added a review interface so users can check and edit extracted information before saving.
-- Added error handling and fallback behavior when AI parsing fails.
+- Created a server-side parsing API route.
+- Added Zod schema validation.
+- Implemented a review and approval interface for extracted workloads.
+- Added error handling and manual-entry fallback.
 
-### Challenges
-- Configured Gemini API access and handled API availability errors.
-- Fixed schema validation and TypeScript issues.
+**Learned:**
+- Server-side API integration, structured AI outputs, schema validation, and error handling.
 
-### Next steps
-- Complete model pricing calculations.
-- Add model recommendations and cost comparison charts.
+**Stuck on:**
+- Handling temporary API availability errors and ensuring extracted data matches the expected schema.
 
-## Day 4 — December 14, 2026
+**Tomorrow:**
+- Complete deterministic cost calculations and model recommendations.
 
-### What I built
-- Implemented deterministic LLM workload cost calculations using documented model pricing.
-- Added model recommendations based on workload quality requirements.
-- Displayed current and optimized monthly spending.
-- Calculated potential monthly and annual savings.
-- Added a monthly cost comparison chart.
-- Updated the pricing and model tier documentation.
+## Day 4 — 2026-12-14
 
-### Challenges
-- Corrected model pricing information using official provider sources.
-- Handled TypeScript nullability issues in cost calculations.
-- Applied quality-based eligibility rules to model recommendations.
+**Hours worked:** 5
 
-### Next steps
-- Implement backend persistence and lead capture.
-- Add shareable optimization results.
-- Implement rate limiting and LLM spending controls.
+**Shipped today:**
+- Implemented deterministic monthly workload cost calculations.
+- Added model recommendations based on quality requirements.
+- Added monthly and annual savings calculations.
+- Implemented a cost comparison chart.
+- Updated pricing and model tier documentation.
 
-### Current limitations
-- Model recommendations are based on provisional model tiers and pricing, not verified workload-specific benchmark equivalence.
-- Prompt caching, batch pricing, routing, and committed-capacity discounts are not fully implemented yet.
-## Day 5 — December 15, 2026
+**Learned:**
+- Token-based pricing calculations, model comparison, and separating deterministic business logic from AI functionality.
 
-### What I built
+**Stuck on:**
+- Verifying pricing information and applying quality-based recommendation rules.
+
+**Tomorrow:**
+- Implement persistent backend storage and authentication.
+
+## Day 5 — 2026-12-15
+
+**Hours worked:** 6
+
+**Shipped today:**
 - Integrated Supabase for persistent workload storage.
-- Configured Supabase anonymous authentication.
-- Created the workloads database table with the required fields.
-- Enabled Row Level Security (RLS) and configured policies for user-specific data access.
+- Configured anonymous authentication.
+- Created the workloads database table.
+- Enabled Row Level Security and configured user-specific policies.
 - Connected workload creation, editing, and deletion to Supabase.
-- Implemented automatic loading and persistence of workload data.
-- Configured environment variables for local development and Vercel deployment.
+- Configured environment variables and production deployment settings.
 
-### Challenges
-- Configured Supabase authentication and database permissions.
-- Resolved environment variable issues during deployment.
-- Fixed database integration and TypeScript errors.
+**Learned:**
+- Database integration, authentication, Row Level Security, and environment configuration.
 
-### Next steps
-- Verify production functionality.
-- Complete responsive UI and error-handling checks.
-- Perform final build and deployment verification.
+**Stuck on:**
+- Resolving database permissions and deployment environment variable issues.
 
-## Day 6 — December 16, 2026
+**Tomorrow:**
+- Complete testing, documentation, and production verification.
 
-### What I built
-- Completed production build verification using `npm run build`.
-- Verified TypeScript compilation using `npx tsc --noEmit`.
-- Tested the dashboard in a responsive mobile viewport.
-- Tested AI-powered workload extraction and review before saving.
-- Verified workload persistence after refreshing the application.
-- Tested workload creation, editing, and deletion.
-- Improved model recommendation eligibility for workloads marked "Good enough is fine".
-- Verified monthly cost calculations and savings estimates.
-- Updated the project documentation and pushed the latest changes to GitHub.
-- Verified the latest production deployment on Vercel.
+## Day 6 — 2026-12-16
 
-### Challenges
-- Tested model recommendation filtering against workload quality requirements.
-- Checked cost calculations and resolved duplicate workload entries.
-- Verified production environment configuration.
+**Hours worked:** 5
 
-### Current limitations
-- Model recommendations are estimates and require workload-specific benchmarking before production use.
-- Pricing may change and should be reverified against official provider documentation.
-- Advanced features such as prompt caching, batch pricing, automatic model routing, and spending controls are not fully implemented.
+**Shipped today:**
+- Verified production build and TypeScript compilation.
+- Tested responsive dashboard behavior.
+- Tested AI workload extraction and approval.
+- Verified workload persistence after refreshing.
+- Added 11 automated tests using Vitest.
+- Added GitHub Actions CI for linting, type checking, and automated tests.
+- Fixed the root layout TypeScript error detected by GitHub Actions.
+- Updated architecture and build documentation.
+- Verified the latest GitHub Actions run passed.
+
+**Learned:**
+- Automated testing, continuous integration, production verification, and documenting technical trade-offs.
+
+**Stuck on:**
+- Resolving a TypeScript error that appeared in the GitHub Actions environment despite local checks passing.

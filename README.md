@@ -9,6 +9,10 @@ TokenWise is an AI cost optimization dashboard that helps developers and teams a
 - **Live Application:** https://tokenwise-kohl-xi.vercel.app/
 - **GitHub Repository:** https://github.com/keshriprernajbp-dev/tokenwise
 
+## Demo Video
+
+Watch the [TokenWise project demo](https://youtu.be/Hxh3touW3k4).
+
 ## Features
 
 ### 1. Workload Management
@@ -43,6 +47,17 @@ TokenWise is an AI cost optimization dashboard that helps developers and teams a
 - User-specific workload ownership.
 - Row Level Security (RLS).
 - Database policies for SELECT, INSERT, UPDATE, and DELETE operations.
+
+## Screenshots
+
+### Dashboard
+![TokenWise Dashboard](public/screenshots/dashboard.png)
+
+### Optimization Recommendations
+![Optimization Recommendations](public/screenshots/recommendations.png)
+
+### Add Workload
+![Add Workload Form](public/screenshots/add-workload.png)
 
 ## Technology Stack
 
@@ -131,15 +146,44 @@ The following figures illustrate the sample workloads configured in the applicat
 | Metric | Estimated amount |
 |---|---:|
 | Current monthly spend | $977.50 |
-| Potential monthly spend | $530.00 |
-| Potential monthly savings | $447.50 |
-| Potential annual savings | $5,370.00 |
+| Potential monthly spend | $358.00 |
+| Potential monthly savings | $619.50 |
+| Potential annual savings | $7,434.00 |
 
-Actual costs depend on usage, model pricing, and workload requirements.
+Actual costs depend on usage, configured model pricing, and workload requirements.
 
 ## Project Objective
 
 The goal of TokenWise is to make AI infrastructure spending more transparent by helping users understand their LLM usage, evaluate alternative models, and make informed cost optimization decisions.
+
+## Lighthouse Performance Results
+
+Lighthouse testing was performed on the deployed TokenWise application using PageSpeed Insights on December 16, 2026.
+
+| Category | Mobile | Desktop |
+|---|---:|---:|
+| Performance | 100 | 90 |
+| Accessibility | 95 | 95 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+All required Lighthouse score targets were achieved.
+
+### Lighthouse Screenshots
+
+Mobile results:
+- Performance: `public/screenshots/lighthouse-mobile-performance.png`
+- Accessibility: `public/screenshots/lighthouse-mobile-accessibility.png`
+- Best Practices: `public/screenshots/lighthouse-mobile-bestpractices.png`
+- SEO: `public/screenshots/lighthouse-mobile-seo.png`
+
+Desktop results:
+- Performance: `public/screenshots/lighthouse-desktop-performance.png`
+- Accessibility: `public/screenshots/lighthouse-desktop-accessibility.png`
+- Best Practices: `public/screenshots/lighthouse-desktop-bestpractices.png`
+- SEO: `public/screenshots/lighthouse-desktop-seo.png`
+
+Note: Lighthouse scores are lab measurements and may vary between runs.
 
 ## Deployment
 

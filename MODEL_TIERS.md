@@ -1,15 +1,16 @@
+# TokenWise — Model Tiers
 
-# Model Tiers
+## 1. Purpose
 
-## Purpose
+TokenWise groups language models into capability tiers to help users identify cost-saving opportunities while considering workload quality requirements.
 
-TokenWise groups language models into capability tiers to help users identify cost-saving opportunities without ignoring workload quality requirements.
+The tiers are provisional engineering classifications, not universal rankings. Model suitability depends on the task, prompt, expected output quality, latency, and evaluation results.
 
-These tiers are provisional decision categories, not universal rankings.
+## 2. Tier Definitions
 
-## 1. Frontier Tier
+### Frontier Tier
 
-**Purpose:** Workloads requiring strong reasoning, complex instructions, or high-quality outputs.
+**Purpose:** Workloads requiring stronger reasoning, complex instructions, or high-quality outputs.
 
 Typical workloads:
 - Complex agentic workflows
@@ -17,28 +18,31 @@ Typical workloads:
 - Difficult code generation
 - Complex RAG and question answering
 
-Recommendation rule:
-- Only recommend models documented as suitable for demanding workloads.
+Optimization policy:
+- Recommend models classified as Frontier.
 - Do not automatically downgrade workloads marked "Must stay frontier".
+- Evaluate alternatives against task-specific quality requirements.
 
-## 2. Mid-Tier
+### Mid-Tier
 
 **Purpose:** General-purpose workloads where a balance between quality, speed, and cost is acceptable.
 
 Typical workloads:
-- Customer support
 - General chat
-- Summarization
-- Standard code generation
-- RAG applications
+- Customer support
+- Standard summarization
+- Routine code generation
+- Standard RAG applications
 
-Recommendation rule:
-- Consider mid-tier models for workloads marked "Good enough is fine".
-- Require documented capability evidence before recommending a downgrade.
+Optimization policy:
+- Consider Mid-Tier models for workloads marked "Good enough is fine".
+- Require capability evidence before recommending a downgrade.
 
-## 3. Budget Tier
+**Current implementation:** No model is currently assigned to this tier in the TokenWise pricing configuration.
 
-**Purpose:** Simpler and repetitive tasks where low cost is important.
+### Budget Tier
+
+**Purpose:** Simpler, repetitive, or high-volume tasks where cost efficiency is important.
 
 Typical workloads:
 - Classification
@@ -46,48 +50,97 @@ Typical workloads:
 - Simple summarization
 - Structured data processing
 
-Recommendation rule:
-- Consider budget models for workloads marked "Cheapest that works".
-- Do not recommend a cheaper model without evidence that it can handle the task.
+Optimization policy:
+- Consider Budget models for workloads marked "Cheapest that works".
+- Validate output quality before using a cheaper model in production.
 
-## Model Classification
+## 3. Current Model Classification
 
-Model classifications are provisional and should be reviewed against official documentation and published benchmarks.
+The following classifications reflect the current `src/app/lib/costEngine.ts` configuration.
 
-| Provider | Model | Tier | Status |
+| Provider | Model | Assigned tier | Status |
 |---|---|---|---|
 | OpenAI | GPT-4o | Frontier | Deprecated |
-| Google | Gemini 2.5 Flash-Lite | Budget | Available |
+| Google | Gemini 2.5 Flash-Lite | Budget | Legacy model; availability requires verification |
 | Anthropic | Claude Sonnet 4.6 | Frontier | Active |
 | Anthropic | Claude Sonnet 5 | Frontier | Active |
 
-Deprecated or retired models must not be suggested as new alternatives. Existing workloads using them may still be included in cost estimates where pricing information is available.
+No Mid-Tier model is currently configured.
 
-Model classifications are initial assumptions, not proof of equivalent performance. Recommendations should be validated against the workload's actual requirements.
+These are application-level classifications, not claims that the models have identical performance across tasks.
 
-## Quality Requirements
+## 4. Evidence and Classification Rationale
 
-| User requirement | Optimization policy |
+### OpenAI GPT-4o — Frontier
+
+OpenAI describes GPT-4o as a high-intelligence, multimodal model with text and image input capabilities. Its historical system card documents evaluations across text, coding, vision, and other capabilities.
+
+It is classified as Frontier in the current application because of its intended role as a higher-capability model. However, OpenAI now marks GPT-4o as deprecated, so it should not be treated as a new-model recommendation.
+
+Sources:
+- https://developers.openai.com/api/docs/models/gpt-4o
+- https://cdn.openai.com/gpt-4o-system-card.pdf
+
+### Google Gemini 2.5 Flash-Lite — Budget
+
+This model is classified as Budget because it was designed as a cost-efficient Flash-Lite model.
+
+Its lower pricing makes it a potential candidate for simpler and high-volume workloads. However, lower cost alone does not establish task suitability.
+
+Google's current model documentation should be checked before relying on this legacy model for new workloads.
+
+Sources:
+- https://ai.google.dev/gemini-api/docs/models
+- https://ai.google.dev/gemini-api/docs/deprecations
+
+### Anthropic Claude Sonnet 4.6 — Frontier
+
+Anthropic's published system card includes evaluations covering coding, reasoning, computer use, and other capabilities.
+
+These evaluations provide evidence of its capabilities, but benchmark results should not be interpreted as guarantees for every application.
+
+Sources:
+- https://www.anthropic.com/news/claude-sonnet-4-6
+- https://assets.claude.com/bbd8ef16d70b7a1665f14f306ee88b53f686aa75.pdf
+
+### Anthropic Claude Sonnet 5 — Frontier
+
+Anthropic's published system card reports evaluations across coding, reasoning, computer use, and knowledge-work tasks.
+
+The model is classified as Frontier in the current application based on its intended role and published capability evaluations.
+
+Sources:
+- https://www.anthropic.com/news/claude-sonnet-5
+- https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf
+
+## 5. Quality Requirement Mapping
+
+| User requirement | Recommendation policy |
 |---|---|
-| Must stay frontier | Keep recommendations within frontier tier |
-| Good enough is fine | Consider mid-tier and frontier models |
-| Cheapest that works | Consider all tiers, subject to task suitability |
+| Must stay frontier | Only recommend active Frontier models |
+| Good enough is fine | Consider suitable Mid-Tier and Frontier models |
+| Cheapest that works | Consider all active tiers, subject to task suitability |
 
-## Evidence and Limitations
+The current implementation excludes the same model and deprecated alternatives when generating new recommendations.
 
-Model tiers must be supported by:
-- Official model documentation
-- Published provider benchmarks
-- Relevant public evaluations
-- Task-specific quality testing
+## 6. Recommendation Limitations
 
-A model's tier does not guarantee that it will perform equally well on every task.
+- Model tiers are provisional and maintained manually.
+- Benchmark scores are not directly comparable when evaluation methods differ.
+- A model performing well on coding benchmarks may not be the best choice for classification or customer support.
+- The application does not currently run its own task-specific quality benchmarks.
+- A lower token price does not guarantee lower total operating cost or equivalent output quality.
+- Deprecated or unavailable models must not be recommended as new alternatives.
 
-All model prices must be verified against official provider pricing pages and documented in PRICING_SOURCES.md.
+## 7. Future Improvements
 
-## Future Improvements
+- Add models from additional providers.
+- Populate the Mid-Tier category with evaluated models.
+- Add benchmark-based, task-specific quality comparisons.
+- Introduce workload-specific quality testing.
+- Review model availability and pricing regularly.
+- Allow users to configure their own quality constraints.
 
-- Add benchmark-based model comparisons.
-- Add task-specific quality evaluations.
-- Update tiers when providers release new models.
-- Allow users to define their own quality constraints.
+## 8. Conclusion
+
+TokenWise uses model tiers as a starting point for deterministic cost optimization. The classifications help narrow down potential alternatives, while actual workload requirements and quality validation remain essential before adopting a recommendation.
