@@ -85,3 +85,47 @@
 ### Current limitations
 - Model recommendations are based on provisional model tiers and pricing, not verified workload-specific benchmark equivalence.
 - Prompt caching, batch pricing, routing, and committed-capacity discounts are not fully implemented yet.
+## Day 5 — December 15, 2026
+
+### What I built
+- Integrated Supabase for persistent workload storage.
+- Configured Supabase anonymous authentication.
+- Created the workloads database table with the required fields.
+- Enabled Row Level Security (RLS) and configured policies for user-specific data access.
+- Connected workload creation, editing, and deletion to Supabase.
+- Implemented automatic loading and persistence of workload data.
+- Configured environment variables for local development and Vercel deployment.
+
+### Challenges
+- Configured Supabase authentication and database permissions.
+- Resolved environment variable issues during deployment.
+- Fixed database integration and TypeScript errors.
+
+### Next steps
+- Verify production functionality.
+- Complete responsive UI and error-handling checks.
+- Perform final build and deployment verification.
+
+## Day 6 — December 16, 2026
+
+### What I built
+- Completed production build verification using `npm run build`.
+- Verified TypeScript compilation using `npx tsc --noEmit`.
+- Tested the dashboard in a responsive mobile viewport.
+- Tested AI-powered workload extraction and review before saving.
+- Verified workload persistence after refreshing the application.
+- Tested workload creation, editing, and deletion.
+- Improved model recommendation eligibility for workloads marked "Good enough is fine".
+- Verified monthly cost calculations and savings estimates.
+- Updated the project documentation and pushed the latest changes to GitHub.
+- Verified the latest production deployment on Vercel.
+
+### Challenges
+- Tested model recommendation filtering against workload quality requirements.
+- Checked cost calculations and resolved duplicate workload entries.
+- Verified production environment configuration.
+
+### Current limitations
+- Model recommendations are estimates and require workload-specific benchmarking before production use.
+- Pricing may change and should be reverified against official provider documentation.
+- Advanced features such as prompt caching, batch pricing, automatic model routing, and spending controls are not fully implemented.

@@ -1,3 +1,4 @@
+
 import { workloadsSchema } from "../../workloadSchema";
 import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
@@ -73,14 +74,20 @@ export async function POST(request: Request) {
     }
 
     const response = await generateWithRetry(description);
-
     const result = JSON.parse(response.text ?? "{}");
 
-    if (!Array.isArray(result.workloads)) {
-      throw new Error("Invalid AI response format.");
+    const validation = workloadsSchema.safeParse(result);
+
+    if (!validation.success) {
+      console.error("AI response validation failed:", validation.error);
+
+      return NextResponse.json(
+        { error: "AI returned incomplete or invalid workload data. Please try manual entry." },
+        { status: 422 }
+      );
     }
 
-    return NextResponse.json(result);
+    return NextResponse.json(validation.data);
   } catch (error) {
     console.error("Workload parsing failed:", error);
 

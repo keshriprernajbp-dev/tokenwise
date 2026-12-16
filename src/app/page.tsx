@@ -104,10 +104,12 @@ export default function Home() {
 
     const loadWorkloads = async () => {
       try {
-        let {
-          data: { session },
-          error: sessionError,
-        } = await supabase.auth.getSession();
+        const {
+  data: { session: initialSession },
+  error: sessionError,
+} = await supabase.auth.getSession();
+
+let session = initialSession;
 
         if (sessionError) throw sessionError;
 
@@ -135,7 +137,7 @@ export default function Home() {
         // Insert demo workloads for a new user
         if (rows.length === 0) {
           const demoRows = initialWorkloads.map(
-            ({ id, ...workload }) => ({
+  (workload) => ({
               name: workload.name,
               provider: workload.provider,
               model: workload.model,
