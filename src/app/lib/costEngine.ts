@@ -111,12 +111,7 @@ export function getOptimizedModels(
       return false;
     }
 
-    if (
-      workload.quality === "Good enough is fine" &&
-      model.tier === "Budget"
-    ) {
-      return false;
-    }
+    
 
     return (
       model.provider !== workload.provider ||
